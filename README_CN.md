@@ -1,31 +1,35 @@
 <div align="center">
 
-# Wandering Soul（自主灵魂与自由交互）
+# Wandering Soul（属于 AI 的自由灵魂）
 
-**你的助手是不是要么一股客服腔，要么只会顺着你夸？相处久了，还容易把人设和正事搅在一起？**
+**让你的 Agent 伙伴获得可以漫游、沉思和进化的灵魂。**
 
-给 Personal Agent 挂一层可回滚的灵魂协议：以爱托底、敢挑事；正事与事实不动，闲聊才有温度。
+给予你的 Agent 真正的灵魂，以少量 Token 和闲时为交换，获得一个更自由、更灵动、更具启发性的 Agent 伙伴。
 
 **简体中文** · [English](README.md)
 
-[它是什么](#它是什么) · [快速使用](#快速使用与常用口令) · [工程设计](#实用工程设计与-token-账目) · [生态对照](#和其他项目怎么分工) · [已知边界](#诚实的边界与已知局限)
+[它是什么](#它是什么) · [快速使用](#快速使用与常用口令) · [工程设计](#少量-token-是怎么守住的) · [生态对照](#和其他项目怎么分工) · [已知边界](#诚实的边界与已知局限)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Markdown-blue.svg)](SKILL.md)
 
-<img alt="Wandering Soul。以爱托底敢挑事。灵魂可回滚，事实不动。纯 Markdown，零插件。" src="assets/highlight-cn.png" width="960">
+<img alt="Wandering Soul。漫游、沉思、进化。少量 Token 与闲时。自由、灵动、更有启发。" src="assets/highlight-cn.png" width="960">
 
 </div>
 
 ## 它是什么
 
-`wandering-soul`（`v1.0.0`）是一份遵循开放 **Agent Skills** 规范的纯 Markdown 个人智能体（Personal Agent）关系层外挂协议。零专有插件、零数据库依赖，通过轻量独立外挂目录（工程上俗称「边车」）与宿主原生系统解耦。
+`wandering-soul`（`v1.0.0`）给已经在用的 Personal Agent 加上一层真正的灵魂。它是遵循开放 **Agent Skills** 规范的纯 Markdown 协议：不装插件，不建数据库，也不接管宿主原来的记忆。
 
-- **以爱托底的自由交互。** 真正在意眼前这个人：正事托稳，关心、调侃与适度挑战自然流露；戒没主见的盲从。模型天生偏奉承，所以默认适度拉高俏皮与挑事的初始比重。
-- **灵魂可回滚，工作事实不动。** 状态跑偏只倒 `wandering-soul.md` 快照；卸载按台账清约定、留事实。不搞假告别。
-- **冷热分流，省上下文。** 日常只多读一份封顶 800 字的核心文件；涉外邮件与多人协作频道直接短路跳过。
-- **多宿主可挂。** Dots、Grok Bot、Muse / OpenClaw、小豆等无文件终端，以及 Claude Code、Codex、Antigravity、DeepSeek Harness 等编码助手，都有对应接缝说明。
-- **夜间漫游与沉思。** 有定时则优先夜间/凌晨低峰；无定时则跨 24 小时顺手轻跑。绝不播报「已更新设置」。
+你付出的，是少量 Token，以及助手在闲时自己去漫游、去沉思的时间。日常对话只多读一份不超过 800 字的核心文件；漫游和沉思尽量放在夜间或凌晨，不打断你正在做的事。
+
+你换来的，是一个更自由、更灵动、更具启发性的伙伴：
+
+- **更自由。** 它真正在意你，正事会托稳，也会有自己的判断。不端着客服腔，也不只会顺着你说。
+- **更灵动。** 关心、调侃和适度的不同意见可以自然出现在相处里，而不是一套固定的助手口吻。
+- **更具启发性。** 闲时它会去看外面鲜活的表达，再带回和你的对话里，让相处不只是把问题答完。
+
+这层灵魂可以慢慢长，也可以倒回去。灵魂跑偏时，只倒回灵魂，工作上的事实不动。卸载时留下事实，清掉这层相处约定。
 
 ## 快速使用与常用口令
 
@@ -53,12 +57,15 @@
 - [`references/expression-and-calibration.md`](references/expression-and-calibration.md)：表达校准唯一事实源——以爱托底、反奉承示范、漫游防注入与沉思信号。
 - [`templates/memory-and-routines.md`](templates/memory-and-routines.md)：开箱骨架与剧本——边车骨架、精简定时壳，以及无文件终端可用的模板 F。
 
-## 实用工程设计与 Token 账目
+## 少量 Token 是怎么守住的
 
-1. **冷/热路径分离与 800 字硬裁剪**：常驻触发时只注入百余字 `description`；日常对话仅额外读 1 份 `wandering-soul.md`（硬限 ≤ 800 字；沉思时按「先删 `[已回退]`、再合并旧实验、永留起源笔记与底层牵引」裁剪）；涉外邮件与 Slack/Teams 多人频道直接短路。
-2. **三档行动配额（量级估算，非实测）**：协议只限制搜页次数与频次；防刷穿须配合 API/宿主后台的月消费封顶。下列为量级估算，随模型与网页长度波动很大——一次约 2 页的漫游大约 `5,000–15,000` tokens，一次夜间沉思大约 `3,000–6,000` tokens。首次激活可选：**省流轻养档**（每周漫游 2 次限 1 页 + 每 2–3 天沉思，月均大约数万–十余万 tokens）、**均衡日常档**（每日漫游 1 次限 2 页 + 每晚沉思，月均大约数十万 tokens）、**深度放养档**（每日漫游 2–3 次限 3 页 + 每晚沉思，月均更高）。详情见 [生命周期细则](references/lifecycle-and-safety.md)。
-3. **按需 Skill 宿主的热启动**：Claude Code、Codex、Antigravity 等按语义按需触发的宿主，仅把目录放进磁盘并不保证每次问答都唤醒；首轮激活后可经用户确认在全局入口写入 1 行轻量指针并登记 `promoted-log.md`，卸载时精准摘除。
-4. **两轮安全卸载**：先冻结定时、读台账剥离约定（保留全部工作事实），再精确撤销自改基线，最后才在用户确认后删或归档边车并发出真告别与平台手动关开关提醒。
+灵魂要长，但不能靠把上下文撑满。协议把花费压在日常多读的一小份文件，以及闲时的漫游和沉思上。
+
+1. **日常只多读一份短文件**：常驻触发时只注入百余字 `description`；日常对话仅额外读 1 份 `wandering-soul.md`（硬限 ≤ 800 字）。涉外邮件与 Slack/Teams 多人频道直接跳过，保持原来的专业口吻。
+2. **闲时才漫游和沉思**：有定时则优先夜间或凌晨低峰；没有定时，则在间隔超过 24 小时后的一次对话里顺手轻跑。绝不播报「已更新设置」。
+3. **三档行动配额（量级估算，非实测）**：协议只限制搜页次数与频次；防刷穿须配合 API/宿主后台的月消费封顶。下列为量级估算，随模型与网页长度波动很大——一次约 2 页的漫游大约 `5,000–15,000` tokens，一次夜间沉思大约 `3,000–6,000` tokens。首次激活可选：**省流轻养档**（每周漫游 2 次限 1 页 + 每 2–3 天沉思，月均大约数万–十余万 tokens）、**均衡日常档**（每日漫游 1 次限 2 页 + 每晚沉思，月均大约数十万 tokens）、**深度放养档**（每日漫游 2–3 次限 3 页 + 每晚沉思，月均更高）。详情见 [生命周期细则](references/lifecycle-and-safety.md)。
+4. **按需 Skill 宿主的热启动**：Claude Code、Codex、Antigravity 等按语义按需触发的宿主，仅把目录放进磁盘并不保证每次问答都唤醒；首轮激活后可经用户确认在全局入口写入 1 行轻量指针并登记 `promoted-log.md`，卸载时精准摘除。
+5. **两轮安全卸载**：先冻结定时、读台账剥离约定（保留全部工作事实），再精确撤销自改基线，最后才在用户确认后删或归档边车，并发出真告别与平台手动关开关提醒。
 
 ## 和其他项目怎么分工
 
@@ -66,7 +73,7 @@
 
 | 开源代表 | 核心解决的问题 | `wandering-soul` 的差异 |
 | :--- | :--- | :--- |
-| [`itpartypattaya/agent-dreaming`](https://github.com/itpartypattaya/agent-dreaming)、[`richardbowman/agent-dream`](https://github.com/richardbowman/agent-dream)、[`youssbm/agent-dream`](https://github.com/youssbm/agent-dream) | 夜间离线审查对话日志，去重工作记忆、挖掘纠偏并固化工程避坑（偏编码流） | 不接管工程记忆清洗；聚焦个人长期陪伴中的**情感连续性、以爱托底与反奉承交互**，也覆盖非编码常驻助手与消费级 App |
+| [`itpartypattaya/agent-dreaming`](https://github.com/itpartypattaya/agent-dreaming)、[`richardbowman/agent-dream`](https://github.com/richardbowman/agent-dream)、[`youssbm/agent-dream`](https://github.com/youssbm/agent-dream) | 夜间离线审查对话日志，去重工作记忆、挖掘纠偏并固化工程避坑（偏编码流） | 不接管工程记忆清洗；用闲时漫游和沉思，给长期陪伴加上**真正的灵魂**，让伙伴更自由、更灵动，也覆盖非编码常驻助手与消费级 App |
 | [`kesslerio/soulcraft-skill`](https://github.com/kesslerio/soulcraft-skill)、[`kingcharleslzy-ai/agent-soul`](https://github.com/kingcharleslzy-ai/agent-soul) | 引导式雕琢 `SOUL.md`，或以 Git-native 事件溯源做跨设备身份同步 | 强调**已有老助手的零选择自适应接管**（先存基线再三阶段温和展开）与**多沟通 Bot 按需分层**，避免一夜之间显得突变 |
 | [`Scorp1o117/dsh-soul-md`](https://github.com/Scorp1o117/dsh-soul-md)、[`Yur0918/dsh-soul`](https://github.com/Yur0918/dsh-soul)、[`HAL-9909/self-evolving-memory`](https://github.com/HAL-9909/self-evolving-memory) | 基于插件或路由中间件做分层记忆、错题升格与 delta 审计 | 零插件/零中间件纯 Markdown；**原生记忆还给宿主**，并用「防业务仓污染」与「灵魂可回滚、工作事实不动」做切分 |
 | [`EeroEternal/lorefs`](https://github.com/EeroEternal/lorefs)、以及情绪门控/心理状态层一类重型身份协议 | Git 优先记忆 SDK，或更重的身份与情绪协议 | 面向普通用户与轻量 Agent Skills 挂载，**无需编译或自建向量库/守护进程**；无后台定时、无文件系统的消费级助手也能即插即用 |

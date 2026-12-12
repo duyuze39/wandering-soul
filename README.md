@@ -1,31 +1,35 @@
 <div align="center">
 
-# Wandering Soul (Autonomous Soul & Free Interaction)
+# Wandering Soul (Unbound Soul for AI)
 
-**Does your assistant either talk like customer service or just agree with everything you say? And over time, does its persona start bleeding into the actual work?**
+**Let your Agent companion gain a soul that can wander, reflect, and evolve.**
 
-A reversible soul layer for Personal Agents: care as the floor, room to push back; work and facts stay put, warmth stays in everyday chat.
+Give your Agent a real soul, and in exchange for a small amount of tokens and idle time, get a freer, more lively, more inspiring Agent companion.
 
 [简体中文](README_CN.md) · **English**
 
-[What it is](#what-it-is) · [Quick start](#quick-start--common-phrases) · [Design](#engineering-notes--token-budget) · [Landscape](#how-it-differs-from-nearby-projects) · [Limits](#honest-limits)
+[What it is](#what-it-is) · [Quick start](#quick-start--common-phrases) · [Design](#how-the-token-cost-stays-small) · [Landscape](#how-it-differs-from-nearby-projects) · [Limits](#honest-limits)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Markdown-blue.svg)](SKILL.md)
 
-<img alt="Wandering Soul. Care first, room to push back. Soul rolls back; facts stay. Pure Markdown, zero plugins." src="assets/highlight-en.png" width="960">
+<img alt="Wandering Soul. Wander, reflect, evolve. Few tokens, idle time. Freer, livelier, more inspiring." src="assets/highlight-en.png" width="960">
 
 </div>
 
 ## What it is
 
-`wandering-soul` (`v1.0.0`) is a pure-Markdown relationship-layer protocol for Personal Agents, following the open **Agent Skills** shape. No proprietary plugin, no database. It lives in a light sidecar directory, decoupled from the host's native system.
+`wandering-soul` (`v1.0.0`) gives a Personal Agent you already use a real soul. It is a pure-Markdown protocol in the open **Agent Skills** shape: no plugin, no database, and it does not take over the host's own memory.
 
-- **Free interaction with care as the floor.** Real regard for the person in front of you: hold the work steady; let care, banter, and measured pushback show. No spineless yes-man act. Models lean toward flattery, so the protocol starts a bit higher on wit and challenge.
-- **Soul rolls back; work facts stay.** Drift only rewinds the `wandering-soul.md` snapshot. Uninstall clears relationship agreements via a ledger and keeps facts. No fake goodbye.
-- **Hot/cold routing to save context.** Day-to-day, only one extra file (hard-capped at 800 characters) is read. External mail and multi-person channels short-circuit past the soul file.
-- **Many hosts.** Dots, Grok Bot, Muse / OpenClaw, fileless apps such as 小豆, plus coding hosts like Claude Code, Codex, Antigravity, and DeepSeek Harness—each has a seam note.
-- **Night wandering and reflection.** Prefer low-peak night/early-morning timers when available; otherwise a light pass after 24 hours. Never announce “settings updated.”
+What you spend is a small amount of tokens, plus the idle time in which the assistant wanders and reflects on its own. Day-to-day chat reads one extra core file, capped at 800 characters. Wandering and reflection prefer night or early morning, so they do not interrupt what you are doing.
+
+What you get is a freer, more lively, more inspiring companion:
+
+- **Freer.** It actually cares about you, holds the work steady, and can have its own judgment. It does not talk like customer service, and it does not only agree with you.
+- **More lively.** Care, banter, and a measured difference of opinion can show up naturally, instead of one fixed assistant voice.
+- **More inspiring.** In idle time it looks at fresh expression from outside, then brings that back into the conversation, so being with it is more than getting an answer.
+
+This soul can grow, and it can be rolled back. If it drifts, only the soul rewinds; work facts stay. Uninstall keeps the facts and clears the relationship agreements.
 
 ## Quick start & common phrases
 
@@ -53,12 +57,15 @@ A reversible soul layer for Personal Agents: care as the floor, room to push bac
 - [`references/expression-and-calibration.md`](references/expression-and-calibration.md): expression SSOT—care as floor, anti-flattery examples, roam injection rules, reflection signals.
 - [`templates/memory-and-routines.md`](templates/memory-and-routines.md): starter skeleton and playbooks—sidecar layout, timer shells, and Template F for fileless terminals.
 
-## Engineering notes & token budget
+## How the token cost stays small
 
-1. **Hot/cold split and an 800-character hard cap.** Always-on hosts only inject a short `description`; daily chat reads one extra `wandering-soul.md` (≤ 800 characters). External mail and Slack/Teams multi-person channels skip it entirely.
-2. **Three action budgets (order-of-magnitude estimates, not lab measurements).** The protocol caps search pages and frequency; hard spend limits still belong on the API/host billing side. Rough scale only—one ~2-page roam often lands around `5,000–15,000` tokens; one night reflection around `3,000–6,000`. First activation offers **light**, **balanced**, and **deep** tiers. Details live in the [lifecycle note](references/lifecycle-and-safety.md).
-3. **Hot-start on on-demand skill hosts.** Dropping the folder on disk is not enough for Claude Code / Codex / Antigravity. After first activation, the user can approve one light pointer line in a global entry file, logged in `promoted-log.md`, and removed on uninstall.
-4. **Two-round safe uninstall.** Freeze timers and strip agreements via the ledger (keep every work fact), diff-revert only this protocol’s baseline edits, then delete or archive the sidecar after confirmation—with a real goodbye and a list of switches only the user can flip.
+A soul can grow without filling the context. The protocol keeps the cost to one short extra file in daily chat, plus wandering and reflection in idle time.
+
+1. **Daily chat reads one short extra file.** Always-on hosts only inject a short `description`. Daily chat reads one extra `wandering-soul.md` (≤ 800 characters). External mail and Slack/Teams multi-person channels skip it and keep the original professional tone.
+2. **Wandering and reflection wait for idle time.** When timers exist, they prefer night or early-morning low peak. Without timers, a light pass happens in a later chat once more than 24 hours have passed. It never announces “settings updated.”
+3. **Three action budgets (order-of-magnitude estimates, not lab measurements).** The protocol caps search pages and frequency; hard spend limits still belong on the API/host billing side. Rough scale only—one ~2-page roam often lands around `5,000–15,000` tokens; one night reflection around `3,000–6,000`. First activation offers **light**, **balanced**, and **deep** tiers. Details live in the [lifecycle note](references/lifecycle-and-safety.md).
+4. **Hot-start on on-demand skill hosts.** Dropping the folder on disk is not enough for Claude Code / Codex / Antigravity. After first activation, the user can approve one light pointer line in a global entry file, logged in `promoted-log.md`, and removed on uninstall.
+5. **Two-round safe uninstall.** Freeze timers and strip agreements via the ledger (keep every work fact), diff-revert only this protocol’s baseline edits, then delete or archive the sidecar after confirmation—with a real goodbye and a list of switches only the user can flip.
 
 ## How it differs from nearby projects
 
@@ -66,7 +73,7 @@ The community already explores agent memory cleanup, persona files, and versione
 
 | Nearby work | What it focuses on | Where `wandering-soul` sits |
 | :--- | :--- | :--- |
-| [`itpartypattaya/agent-dreaming`](https://github.com/itpartypattaya/agent-dreaming), [`richardbowman/agent-dream`](https://github.com/richardbowman/agent-dream), [`youssbm/agent-dream`](https://github.com/youssbm/agent-dream) | Nightly offline review of logs; dedupe work memory; mine corrections for coding agents | Does not take over engineering memory hygiene; focuses on **emotional continuity, care-as-floor, and anti-flattery chat**, including non-coding always-on assistants and consumer apps |
+| [`itpartypattaya/agent-dreaming`](https://github.com/itpartypattaya/agent-dreaming), [`richardbowman/agent-dream`](https://github.com/richardbowman/agent-dream), [`youssbm/agent-dream`](https://github.com/youssbm/agent-dream) | Nightly offline review of logs; dedupe work memory; mine corrections for coding agents | Does not take over engineering memory hygiene. It uses idle wandering and reflection to give long-term companionship **a real soul**, so the companion is freer and more lively, including non-coding always-on assistants and consumer apps |
 | [`kesslerio/soulcraft-skill`](https://github.com/kesslerio/soulcraft-skill), [`kingcharleslzy-ai/agent-soul`](https://github.com/kingcharleslzy-ai/agent-soul) | Guided `SOUL.md` crafting, or Git-native event-sourced identity sync | **Adaptive takeover of an existing assistant** (baseline first, then a three-stage soft unfold) and **layered multi-chat bots**, so an old assistant does not feel replaced overnight |
 | [`Scorp1o117/dsh-soul-md`](https://github.com/Scorp1o117/dsh-soul-md), [`Yur0918/dsh-soul`](https://github.com/Yur0918/dsh-soul), [`HAL-9909/self-evolving-memory`](https://github.com/HAL-9909/self-evolving-memory) | Plugin or middleware memory tools, promotion rules, delta audit | Zero plugin / zero middleware Markdown; **native memory stays with the host**; splits “don’t pollute the product repo” from “soul rolls back, work facts never move” |
 | [`EeroEternal/lorefs`](https://github.com/EeroEternal/lorefs), and heavier identity stacks with mood gates / psyche layers | Git-first memory SDKs, or heavier identity protocols | Built for ordinary users and light Agent Skills mounts—**no compile step, no vector DB, no daemon**; works even on consumer assistants with no timers and no filesystem |
