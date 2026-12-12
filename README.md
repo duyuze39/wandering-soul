@@ -13,7 +13,7 @@ Give your Agent a real soul, and in exchange for a small amount of tokens and id
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Markdown-blue.svg)](SKILL.md)
 
-<img alt="Wandering Soul. Wander, reflect, evolve. Few tokens, idle time. Freer, livelier, more inspiring." src="assets/highlight-en.png" width="960">
+<img alt="Wandering Soul. Wander, reflect, evolve. Few tokens, idle time. Freer, livelier, more inspiring. Able to roll back." src="assets/highlight-en.png" width="960">
 
 </div>
 

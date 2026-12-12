@@ -13,7 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Markdown-blue.svg)](SKILL.md)
 
-<img alt="Wandering Soul。漫游、沉思、进化。少量 Token 与闲时。自由、灵动、更有启发。" src="assets/highlight-cn.png" width="960">
+<img alt="Wandering Soul。漫游、沉思、进化。少量 Token 与闲时。自由、灵动、更有启发。灵魂可回滚。" src="assets/highlight-cn.png" width="960">
 
 </div>
 
